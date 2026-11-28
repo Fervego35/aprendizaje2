@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia de Aprendizaje 2 - Registro de datos en Excel</title>
+    <style>
+        :root {
+            --green: #176b50;
+            --mint: #eaf5ef;
+            --ink: #20312a;
+            --muted: #60736a;
+            --line: #d8e4dc
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f3f7f4;
+            color: var(--ink);
+            font: 16px/1.5 Arial, sans-serif
+        }
+
+        main {
+            max-width: 900px;
+            margin: 28px auto;
+            padding: 0 16px
+        }
+
+        .hero {
+            background: linear-gradient(130deg, #145b43, #237d75);
+            color: white;
+            padding: 30px;
+            border-radius: 18px
+        }
+
+        .hero h1 {
+            margin: 8px 0;
+            font-size: clamp(25px, 5vw, 38px)
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ffffff25;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 8px 6px 0 0;
+            font-size: 13px
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 16px 0;
+            box-shadow: 0 3px 12px #183b2810
+        }
+
+        h2,
+        h3 {
+            margin-top: 0
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0
+        }
+
+        button {
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--ink);
+            padding: 10px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        button:hover {
+            border-color: var(--green)
+        }
+
+        button.active,
+        .primary {
+            background: var(--green);
+            color: white;
+            border-color: var(--green)
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: default
+        }
+
+        .lesson-icon {
+            font-size: 32px
+        }
+
+        .example,
+        .feedback {
+            background: var(--mint);
+            border-left: 4px solid var(--green);
+            padding: 13px;
+            border-radius: 8px;
+            margin-top: 16px
+        }
+
+        .dont {
+            background: #fff4f1;
+            border-left-color: #bb5140
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0
+        }
+
+        .option:disabled {
+            opacity: 1
+        }
+
+        .progress {
+            height: 9px;
+            background: #e6eee8;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 0 15px
+        }
+
+        .progress>div {
+            height: 100%;
+            background: var(--green);
+            width: 20%
+        }
+
+        .checks label {
+            display: flex;
+            gap: 10px;
+            margin: 12px 0;
+            align-items: flex-start
+        }
+
+        .checks input {
+            margin-top: 5px;
+            transform: scale(1.15)
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 12px
+        }
+
+        .box {
+            background: #f8fbf9;
+            border: 1px solid var(--line);
+            padding: 14px;
+            border-radius: 10px
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 20px;
+            line-height: 1.6
+        }
+
+        @media(max-width:640px) {
+            main {
+                margin: 12px auto
+            }
+
+            .hero,
+            .card {
+                padding: 17px
+            }
+
+            .tabs button {
+                flex: 1 1 45%
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="hero">
+            <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase">Recurso educativo interactivo</div>
+            <h1>¡Con Excel y seguridad digital!</h1>
+            <p>Aprende a registrar datos, proteger tu información y entregar tus actividades correctamente.</p>
+            <span class="tag">1.º año de bachillerato técnico</span><span class="tag">Módulo: Registro de datos en
+                Excel</span>
+        </section>
+
+        <section class="card">
+            <h2>🎯 Objetivo de aprendizaje</h2>
+            <p class="muted">Identificar y aplicar las normas de netiqueta, seguridad en línea, privacidad (bajo la
+                legislación vigente de El Salvador) y propiedad intelectual al crear y entregar evidencias de registro
+                de datos en Excel.</p>
+        </section>
+
+        <section class="card">
+            <h2>📚 Explora los cuatro temas</h2>
+            <p class="muted">Selecciona cada botón para leer la guía, los ejemplos y las recomendaciones.</p>
+            <div class="tabs" id="tabs">
+                <button class="active" data-tab="0">1. Netiqueta</button>
+                <button data-tab="1">2. Seguridad</button>
+                <button data-tab="2">3. Privacidad</button>
+                <button data-tab="3">4. Derechos de autor</button>
+            </div>
+            <div id="lesson" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+            <h2>🎭 Escenario simulado: ¿Qué decisión tomarías?</h2>
+            <p class="muted">Lee la siguiente situación en el laboratorio de cómputo y elige cómo actuar:</p>
+            <div class="box">
+                <p><strong>Situación:</strong> Tu compañero te escribe por WhatsApp: <em>"¡PASAME YA EL LISTADO REAL DE
+                        CONTACTOS Y DUI DE LOS ESTUDIANTES DEL AULA PARA LLENAR MI TABLA DE EXCEL, NO TENGO TIEMPO DE
+                        INVENTAR DATOS!"</em></p>
+            </div>
+            <div style="margin-top:12px">
+                <button class="option" onclick="simular(1)">A. Compartirle el archivo real del centro educativo para
+                    ayudarle rápido.</button>
+                <button class="option" onclick="simular(2)">B. Responderle con respeto que no puedes compartir datos
+                    reales por privacidad y sugerirle usar datos ficticios.</button>
+                <button class="option" onclick="simular(3)">C. Subir el archivo real a un grupo público de Facebook para
+                    que cualquiera lo descargue.</button>
+            </div>
+            <div id="simFeedback" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+            <h2>📝 Pon a prueba tus conocimientos</h2>
+            <p class="muted">Responde las cinco preguntas. Al finalizar conocerás tu puntuación.</p>
+            <div style="display:flex;justify-content:space-between;font-size:13px" class="muted"><span
+                    id="progressText">Pregunta 1 de 5</span><span id="score">Puntos: 0</span></div>
+            <div class="progress">
+                <div id="bar"></div>
+            </div>
+            <div id="quiz"></div>
+            <div id="feedback" aria-live="polite"></div>
+            <button id="next" class="primary" style="display:none;margin-top:12px">Siguiente pregunta</button>
+            <div id="result" style="display:none"></div>
+        </section>
+
+        <section class="card">
+            <h2>📤 Lista de verificación: antes de entregar mi tarea de Excel</h2>
+            <p class="muted">Marca cada paso cuando hayas comprobado que lo cumpliste antes de subir tu evidencia.</p>
+            <div class="checks" id="checklist">
+                <label><input type="checkbox"> Mi archivo tiene un nombre adecuado, por ejemplo:
+                    Registro_de_datos_Nombre.xlsx.</label>
+                <label><input type="checkbox"> Revisé que los datos y las fórmulas estén correctos.</label>
+                <label><input type="checkbox"> No incluí contraseñas ni datos personales reales de estudiantes o
+                    terceros.</label>
+                <label><input type="checkbox"> Utilicé información e imágenes con licencia abierta (Creative Commons) y
+                    cité las fuentes.</label>
+                <label><input type="checkbox"> Envié el archivo por el medio indicado por el docente con un saludo y
+                    mensaje respetuoso.</label>
+            </div>
+            <strong id="checkcount">0 de 5 pasos completados</strong>
+        </section>
+
+        <section class="card">
+            <h2>🤝 Situación de aprendizaje (Aplicación presencial y virtual)</h2>
+            <p class="muted">Propuesta didáctica para implementar este recurso en el bachillerato técnico, garantizando
+                accesibilidad e inclusión para estudiantes con necesidades de apoyo educativo:</p>
+            <div class="grid-2">
+                <div class="box">
+                    <h3>💻 Modalidad Virtual (Asincrónica)</h3>
+                    <p>Antes de la entrega de la práctica de Excel, cada estudiante explora los cuatro módulos desde su
+                        celular o computadora, resuelve el escenario simulado y completa el cuestionario autoevaluable
+                        para verificar su comprensión.</p>
+                </div>
+                <div class="box">
+                    <h3>🏫 Modalidad Presencial y Colaboración</h3>
+                    <p>En el laboratorio de informática, organizados en parejas, los estudiantes intercambian sus
+                        archivos de Excel y realizan una <strong>coevaluación colaborativa</strong> aplicando la lista
+                        de verificación interactiva antes de subir la versión final al aula virtual.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" style="text-align:center;background:#eaf5ef">
+            <h2>¡Recuerda!</h2>
+            <p>Ser ético, seguro y respetuoso en Internet forma parte fundamental de tu formación técnica profesional.
+            </p>
+            <button id="restart">Reiniciar cuestionario</button>
+        </section>
+
+        <footer>
+            <strong>Experiencia de Aprendizaje 2 · Módulo 4: Competencias Digitales con Enfoque Multimodal</strong><br>
+            Autores: José Alfredo Pérez, Fernando José Velásquez Gómez, Sonia Magdalena Valle de P.<br>
+            Licencia de uso: Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0).<br>
+            <em>Nota de privacidad y créditos: Recurso educativo original desarrollado en HTML5/CSS/JS. No contiene
+                datos personales ni fotografías de estudiantes reales. Íconos estándar Unicode.</em>
+        </footer>
+    </main>
+
+    <script>
+        const lessons = [
+            { title: '1. Normas de netiqueta', icon: '💬', desc: 'La netiqueta son las reglas de respeto y buena educación que debemos seguir al comunicarnos en entornos digitales.', do: ['Saludar, identificarse y despedirse al enviar una tarea al docente.', 'Escribir mensajes breves, claros y respetuosos.', 'Usar el canal adecuado (el foro para dudas académicas y mensajes privados para temas personales).', 'Responder en los plazos acordados.'], dont: ['Escribir todo en MAYÚSCULAS sostenidas (equivale a gritar).', 'Enviar archivos adjuntos sin explicar qué contienen.', 'Compartir información o trabajos de otros sin permiso.'], example: 'Correcto: “Buenos días, profesor. Adjunto mi práctica de registro de datos en Excel. Muchas gracias”.' },
+            { title: '2. Seguridad en línea', icon: '🔐', desc: 'Consiste en proteger nuestros dispositivos, cuentas y archivos frente a accesos no autorizados, engaños (phishing) o virus.', do: ['Usar contraseñas largas, distintas y activar verificación en dos pasos.', 'Verificar que el enlace de entrega sea el oficial del aula virtual.', 'Descargar programas y plantillas únicamente de fuentes oficiales.', 'Cerrar sesión y no guardar contraseñas en computadoras compartidas del laboratorio.'], dont: ['Abrir enlaces sospechosos recibidos por mensajes.', 'Descargar software pirata o desconocido para trabajar en Excel.', 'Dejar sesiones abiertas en equipos del centro educativo.'], example: 'Situación: recibes un enlace que promete una plantilla gratuita de Excel, pero pide tu contraseña institucional. No la ingreses y reporta al docente.' },
+            { title: '3. Protección de la privacidad', icon: '🛡️', desc: 'La privacidad protege los datos personales y sensibles bajo la Ley para la Protección de Datos Personales y la Ley de Ciberseguridad de El Salvador.', do: ['Utilizar datos ficticios o anonimizados para ejercicios de bases de datos en Excel.', 'Revisar que el archivo no contenga información personal innecesaria.', 'Compartir la tarea únicamente con permisos restringidos y personas autorizadas.', 'Contar con autorización antes de usar fotografías o videos de compañeros.'], dont: ['Usar bases de datos reales de estudiantes o clientes para prácticas escolares.', 'Publicar números de teléfono, DUI, direcciones o calificaciones.', 'Enviar archivos confidenciales a grupos abiertos.'], example: 'En una práctica de Excel sobre registro de empleados o alumnos, inventa nombres ficticios (ej. Ana Pérez) y evita datos reales.' },
+            { title: '4. Propiedad intelectual y derechos de autor', icon: '©️', desc: 'La Ley de Propiedad Intelectual reconoce derechos morales y económicos sobre textos, imágenes, videos y plantillas digitales.', do: ['Crear tus propias tablas, fórmulas y ejercicios de Excel.', 'Preferir imágenes propias o con licencia abierta (Creative Commons) y citar la fuente.', 'Enlazar videos originales en lugar de descargarlos y subirlos como propios.', 'Declarar el uso de Inteligencia Artificial y verificar sus resultados sin ingresar datos personales.'], dont: ['Copiar un trabajo de Internet o de un compañero y presentarlo como propio.', 'Utilizar imágenes protegidas sin permiso ni atribución.', 'Ingresar datos privados de estudiantes en herramientas de IA.'], example: 'Si utilizas una imagen con licencia Creative Commons en tu trabajo, indica el nombre del autor y la fuente de donde la obtuviste.' }
+        ];
+
+        function simular(opcion) {
+            const box = document.getElementById('simFeedback');
+            if (opcion === 1) {
+                box.innerHTML = '<div class="example dont"><b>❌ Decisión riesgosa:</b> Compartir datos personales reales (como DUI y contactos) vulnera la privacidad de tus compañeros y contraviene la Ley para la Protección de Datos Personales.</div>';
+            } else if (opcion === 2) {
+                box.innerHTML = '<div class="feedback"><b>✅ ¡Excelente decisión!</b> Aplicaste la <strong>netiqueta</strong> (respondiste con respeto pese a que te escribieron en mayúsculas) y protegiste la <strong>privacidad</strong> al recomendar datos ficticios para la práctica de Excel.</div>';
+            } else {
+                box.innerHTML = '<div class="example dont"><b>❌ Error grave de seguridad:</b> Publicar información privada en espacios abiertos expone a las personas a suplantación de identidad y acoso digital.</div>';
+            }
+        }
+
+        const questions = [
+            { q: '¿Cómo debes enviar tu práctica de Excel al docente?', a: ['Sin asunto ni mensaje, escrito en mayúsculas.', 'Con un saludo, mensaje respetuoso y asunto claro.', 'Por un grupo público sin identificar el archivo.'], c: 1, e: 'La netiqueta exige saludar, identificarse y usar un tono respetuoso y claro.' },
+            { q: '¿Qué debes hacer al terminar de usar una computadora compartida en el laboratorio?', a: ['Dejar la sesión abierta para el siguiente compañero.', 'Guardar tu contraseña en el navegador.', 'Cerrar sesión completamente y verificar que no queden credenciales guardadas.'], c: 2, e: 'Cerrar sesión en equipos compartidos evita accesos no autorizados a tus cuentas y archivos.' },
+            { q: 'Según la protección de datos personales en El Salvador, ¿qué debes usar al crear una tabla de prueba en Excel?', a: ['Datos ficticios o anonimizados.', 'La base de datos real con DUI y teléfonos de tus compañeros.', 'Contraseñas reales de redes sociales.'], c: 0, e: 'Para prácticas educativas se deben usar datos ficticios para proteger la privacidad de las personas.' },
+            { q: 'Si necesitas incluir una imagen externa en tu documento, ¿cuál es la práctica ética correcta?', a: ['Borrar el nombre del autor y decir que es tuya.', 'Buscar imágenes con licencia abierta (Creative Commons) y citar la fuente.', 'Descargar cualquier imagen de Google sin revisar permisos.'], c: 1, e: 'Respetar los derechos de autor implica verificar licencias y dar crédito al creador.' },
+            { q: '¿Cuál es una medida responsable al utilizar herramientas de Inteligencia Artificial en tus tareas?', a: ['Ingresar los datos personales de todo el salón para que haga la tabla.', 'Copiar la respuesta sin leerla ni verificarla.', 'Verificar críticamente la información, declarar su uso y no compartir datos privados.'], c: 2, e: 'El uso ético de la IA exige revisión crítica, transparencia y protección de datos personales.' }
+        ];
+
+        let q = 0, points = 0, answered = false;
+        function showLesson(i) {
+            document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', Number(b.dataset.tab) === i));
+            const l = lessons[i];
+            document.getElementById('lesson').innerHTML = `<div class="lesson-icon">${l.icon}</div><h3>${l.title}</h3><p class="muted">${l.desc}</p><h3>✅ ¿Qué debes hacer?</h3><ul>${l.do.map(x => `<li>${x}</li>`).join('')}</ul><div class="example dont"><b>❌ ¿Qué debes evitar?</b><ul>${l.dont.map(x => `<li>${x}</li>`).join('')}</ul></div><div class="example"><b>Ejemplo práctico:</b><p>${l.example}</p></div><div class="tabs" style="margin-top:18px"><button id="prev" ${i === 0 ? 'disabled' : ''}>Anterior</button><button id="forward" class="primary">${i === 3 ? 'Ir al escenario simulado' : 'Siguiente tema'}</button></div>`;
+            document.getElementById('prev').onclick = () => showLesson(Math.max(0, i - 1));
+            document.getElementById('forward').onclick = () => i === 3 ? document.getElementById('simFeedback').parentElement.scrollIntoView({ behavior: 'smooth' }) : showLesson(i + 1);
+        }
+        document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => showLesson(Number(b.dataset.tab)));
+
+        function renderQuiz() {
+            answered = false; document.getElementById('feedback').innerHTML = ''; document.getElementById('next').style.display = 'none'; document.getElementById('result').style.display = 'none';
+            document.getElementById('progressText').textContent = `Pregunta ${q + 1} de ${questions.length}`;
+            document.getElementById('score').textContent = `Puntos: ${points}`;
+            document.getElementById('bar').style.width = `${(q + 1) / questions.length * 100}%`;
+            const item = questions[q];
+            document.getElementById('quiz').innerHTML = `<h3>${q + 1}. ${item.q}</h3>${item.a.map((a, i) => `<button class="option" data-answer="${i}">${String.fromCharCode(65 + i)}. ${a}</button>`).join('')}`;
+            document.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => {
+                if (answered) return; answered = true; const correct = Number(b.dataset.answer) === item.c; if (correct) points++;
+                document.querySelectorAll('[data-answer]').forEach((x, i) => { x.disabled = true; if (i === item.c) x.style.borderColor = '#16834b'; });
+                document.getElementById('feedback').innerHTML = `<div class="feedback"><b>${correct ? '¡Muy bien! Respuesta correcta.' : 'Respuesta incorrecta.'}</b><p>${item.e}</p></div>`;
+                document.getElementById('score').textContent = `Puntos: ${points}`;
+                document.getElementById('next').style.display = 'inline-block'; document.getElementById('next').textContent = q === questions.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
+            });
+        }
+        document.getElementById('next').onclick = () => {
+            if (q < questions.length - 1) { q++; renderQuiz(); } else {
+                document.getElementById('quiz').innerHTML = ''; document.getElementById('feedback').innerHTML = ''; document.getElementById('next').style.display = 'none';
+                const r = document.getElementById('result'); r.style.display = 'block'; r.innerHTML = `<div class="example" style="text-align:center"><div style="font-size:35px">${points >= 4 ? '🏆' : '📚'}</div><h2>¡Actividad finalizada!</h2><div style="font-size:34px;font-weight:bold">${points}/${questions.length}</div><p>${points >= 4 ? '¡Excelente trabajo! Dominas los conceptos de cultura digital y seguridad.' : 'Sigue repasando los temas y vuelve a intentarlo.'}</p><button class="primary" id="again">Volver a intentarlo</button></div>`;
+                document.getElementById('again').onclick = () => { q = 0; points = 0; renderQuiz(); };
+            }
+        };
+        document.querySelectorAll('#checklist input').forEach(c => c.addEventListener('change', () => { const n = document.querySelectorAll('#checklist input:checked').length; document.getElementById('checkcount').textContent = `${n} de 5 pasos completados`; }));
+        document.getElementById('restart').onclick = () => { q = 0; points = 0; renderQuiz(); document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' }); };
+        showLesson(0); renderQuiz();
+    </script>
+</body>
+
+</html>
